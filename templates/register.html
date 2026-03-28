@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><title>Register</title>
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<div class="container">
+    <h1>📝 Регистрация</h1>
+    <form id="registerForm">
+        <input type="text" id="username" placeholder="Логин" required>
+        <input type="password" id="password" placeholder="Пароль" required>
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+    <p><a href="auth/login">Войти</a> | <a href="/static">Главная</a></p>
+</div>
+<script>
+document.getElementById('registerForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+
+    const response = await fetch('/register', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({username, password})
+    });
+
+    if (response.ok) {
+        window.location.href = 'auth/login';
+    } else {
+        alert('Логин занят');
+    }
+}
+</script>
+</body>
+</html>
